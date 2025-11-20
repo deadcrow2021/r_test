@@ -1,0 +1,27 @@
+[project]
+name = "ray-test"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "deadcrow2021",email = "majorpayne2021@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi (>=0.121.2,<0.122.0)",
+    "uvicorn (>=0.38.0,<0.39.0)",
+    "gunicorn (>=23.0.0,<24.0.0)",
+    "redis (>=5.0.0,<6.0.0)",
+    "chromadb (>=1.3.5,<2.0.0)",
+    "openai (>=2.8.1,<3.0.0)",
+    "sqlalchemy (>=2.0.44,<3.0.0)",
+    "psycopg (>=3.2.12,<4.0.0)",
+    "dishka (>=1.7.2,<2.0.0)",
+    "alembic (>=1.17.2,<2.0.0)",
+    "pydantic-settings (>=2.12.0,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
