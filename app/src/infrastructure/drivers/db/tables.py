@@ -15,7 +15,7 @@ from src.infrastructure.drivers.db.base import Base
 
 class QuestionHistory(Base):
     __tablename__ = "question_history"
-    
+
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     question: Mapped[str] = mapped_column(Text, nullable=False)
     answer: Mapped[str] = mapped_column(Text, nullable=False)

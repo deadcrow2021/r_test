@@ -6,6 +6,8 @@ from src.ioc.providers.repositories.chroma_repository_provider import ChromaRepo
 from src.ioc.providers.repositories.redis_repository_provider import RedisRepositoryProvider
 from src.ioc.providers.repositories.postgres_repository_provider import PostgresRepositoryProvider
 from src.ioc.providers.interactors.health_interactor_provider import HealthInteractorProvider
+from src.ioc.providers.interactors.document_interactor_provider import AddDocumentInteractorProvider
+from src.ioc.providers.interactors.question_interactor_provider import AskQuestionInteractorProvider
 from src.ioc.providers.database import DatabaseProvider
 from src.ioc.providers.redis_provider import RedisProvider
 from src.ioc.providers.chromadb_provider import ChromaDBProvider
@@ -23,6 +25,8 @@ def create_container() -> AsyncContainer:
         OpenAIProvider(),
         # Interactors
         HealthInteractorProvider(),
+        AddDocumentInteractorProvider(),
+        AskQuestionInteractorProvider(),
         # Repositories
         OpenAIRepositoryProvider(),
         ChromaRepositoryProvider(),

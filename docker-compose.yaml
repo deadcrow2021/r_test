@@ -26,7 +26,7 @@ services:
     container_name: chromadb
     restart: always
     ports:
-      - "8002:8000"
+      - "8000:8000"
     volumes:
       - chromadb-volume:/chroma/chroma
 
@@ -37,7 +37,7 @@ services:
     restart: always
     working_dir: /server
     ports:
-      - "8000:8000"
+      - "8080:8080"
     depends_on:
       - db
       - redis
@@ -50,7 +50,25 @@ services:
     command: >
       sh -c "cd /server &&
       alembic upgrade head &&
-      gunicorn main:create_application --workers 2 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000"
+      gunicorn main:create_application --workers 2 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8080"
+
+  # test:
+  #   build:
+  #     context: .
+  #   working_dir: /server
+  #   depends_on:
+  #     - db
+  #     - redis
+  #     - chromadb
+  #   env_file:
+  #     - .env
+  #   volumes:
+  #     - ./app/:/server
+  #     - ./static:/server/static
+  #   command: >
+  #     sh -c "cd /server &&
+  #     python -m pytest tests/ -v --tb=short"
+  #   profiles: ["test"]
 
 volumes:
   db-volume:

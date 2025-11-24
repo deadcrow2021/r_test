@@ -22,7 +22,6 @@ class AppConfig(BaseSettings):
     port: int = Field(default=int(os.environ["PORT"]))
     environment: str = Field(default=os.environ["ENVIRONMENT"])
     log_level: str = Field(default=os.environ["LOG_LEVEL"])
-    static_files_base_url: str = Field(default="")
 
     @field_validator("log_level")
     @classmethod
@@ -31,22 +30,6 @@ class AppConfig(BaseSettings):
         if not isinstance(level, int):
             raise ValueError(f"Invalid log level: {value}")
         return level
-
-    # @property
-    # def resolved_static_files_base_url(self) -> str:
-    #     """Динамически вычисляемый URL для статических файлов"""
-    #     # Если явно задан в .env - используем его
-    #     if self.static_files_base_url:
-    #         return self.static_files_base_url.rstrip('/')
-        
-    #     # Иначе вычисляем автоматически с учетом /api префикса
-    #     if self.environment == "production":
-    #         domain = f'https://{self.domain}'
-    #         # В production nginx обслуживает статику по /static (без /api)
-    #         return f"{domain}/static"
-    #     else:
-    #         # В development FastAPI обслуживает статику по /api/static
-    #         return f"http://localhost:{self.port}/api/static"
 
 
 class PostgresConfig(BaseSettings, env_prefix="POSTGRES_"):
@@ -88,12 +71,11 @@ class ChromaDBConfig(BaseSettings, env_prefix="CHROMADB_"):
     host: str
     port: int
 
-    # def build_url(self) -> str:
-    #     return f"http://{self.host}:{self.port}"
 
-
-class OpenAIConfig(BaseSettings, env_prefix="OPENAI_"):
-    api_key: SecretStr
+class OpenAIConfig(BaseSettings):
+    openai_api_key: SecretStr
+    api_url: str = Field(default="")
+    max_tokens: int
 
 
 class CORSConfig(BaseSettings):
